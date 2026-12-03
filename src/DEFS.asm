@@ -220,6 +220,16 @@ ChrBankShadow5           = $012F
 ChrBankShadow6           = $0130
 ChrBankShadow7           = $0131
 TargetPrgBank            = $0132
+; CN localization variables.  These MUST stay outside $0137-$0151: $0140-$0147 is the
+; game's saved round/scroll layout (FUN_PRG7__d40f saves $2F-$36 there, LoadRoundDefaults
+; restores it to $2F-$36) and $0148-$0151 backs up the player position ($AE-$B7).
+; Putting a CN variable at $0140 made LoadRoundDefaults copy the script id into the X
+; scroll low byte ($2F) -> camera jumps ~200 px -> the player is drawn off-screen.
+; $0133-$0135 are unreferenced by the original game (verified with a write watchpoint).
+CnScriptId               = $0133
+CnMenuPatched            = $0134
+CnMenuCellCtr            = $0135
+CnPrevScriptId           = $0136   ; script of the PREVIOUS message (other window)
 DAT_0137                 = $0137
 DAT_0138                 = $0138
 DAT_0139                 = $0139

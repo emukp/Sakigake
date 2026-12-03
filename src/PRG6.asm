@@ -3876,193 +3876,8 @@ DAT_PRG6__8d19:
         .byte $9C
 DAT_PRG6__8d1a:
         .byte $22, $BC, $20, $18, $21
-DAT_PRG6__8d1f:
-        .byte $60
-DAT_PRG6__8d20:
-        .byte $8D, $65, $8D, $6B, $8D, $71, $8D, $78
-        .byte $8D, $7D, $8D, $84, $8D, $8A, $8D
-DAT_PRG6__8d2f:
-        .byte $3F
-DAT_PRG6__8d30:
-        .byte $8D, $42, $8D, $46, $8D, $4A, $8D, $4F
-        .byte $8D, $52, $8D, $57, $8D, $5B, $8D, $26
-        .byte $26, $FF, $17, $89, $0F, $FF, $B0, $50
-        .byte $66, $FF, $17, $2A, $22, $2C, $FF, $93
-        .byte $16, $FF, $8C, $37, $0D, $06, $FF, $1E
-        .byte $07, $31, $FF, $2A, $05, $96, $31, $FF
-        .byte $26, $3F, $26, $26, $FF, $17, $3F, $17
-        .byte $89, $0F, $FF, $B0, $3F, $B0, $50, $66
-        .byte $FF, $17, $3F, $17, $2A, $22, $2C, $FF
-        .byte $93, $3F, $93, $16, $FF, $8C, $3F, $8C
-        .byte $37, $0D, $06, $FF, $1E, $3F, $1E, $07
-        .byte $31, $FF, $2A, $3F, $2A, $05, $96, $31
-        .byte $FF
-DAT_PRG6__8d91:
-        .byte $77
-DAT_PRG6__8d92:
-        .byte $8E, $A7, $8E, $B8, $8E, $D9, $8E, $27
-        .byte $8F, $4D, $8F, $11, $8E, $4E, $8E, $E5
-        .byte $8E, $5B, $8F, $7F, $8F, $96, $8F, $03
-        .byte $8F, $FF, $8D, $11, $8E, $11, $8E, $11
-        .byte $8E, $11, $8E, $A9, $8F, $BA, $8F, $C9
-        .byte $8F, $11, $8E, $DB, $8F, $F8, $8F, $06
-        .byte $90, $13, $90, $30, $90, $59, $90, $78
-        .byte $90, $97, $90, $11, $8E, $BE, $90, $D4
-        .byte $90, $0D, $91, $24, $91, $3E, $91, $57
-        .byte $91, $11, $8E, $67, $91, $7C, $91, $8F
-        .byte $91, $A3, $91, $B6, $91, $C4, $91, $DF
-        .byte $91, $F6, $91, $07, $92, $22, $92, $33
-        .byte $92, $4A, $92, $57, $92, $6B, $92, $74
-        .byte $92, $8A, $92, $93, $92, $FB, $80, $F8
-        .byte $12, $27, $15, $1D, $3F, $05, $0A, $16
-        .byte $08, $2C, $41, $F9, $30, $F8, $FF, $FB
-        .byte $02, $0A, $0E, $22, $2A, $05, $14, $8D
-        .byte $06, $11, $05, $89, $3F, $0D, $0D, $22
-        .byte $96, $27, $2C, $FA, $17, $1D, $18, $3E
-        .byte $FC, $F8, $93, $89, $3F, $0D, $1C, $8F
-        .byte $38, $0A, $5F, $04, $05, $16, $19, $3F
-        .byte $0A, $0E, $22, $2A, $FA, $19, $5C, $19
-        .byte $5D, $26, $09, $14, $25, $1D, $18, $05
-        .byte $41, $F9, $40, $FF, $F8, $08, $2D, $13
-        .byte $14, $89, $3F, $0A, $0E, $22, $1C, $08
-        .byte $17, $0D, $8F, $39, $0B, $5E, $1B, $FA
-        .byte $31, $1C, $0F, $1D, $05, $19, $3F, $0F
-        .byte $39, $06, $0F, $1F, $5F, $06, $37, $16
-        .byte $27, $2C, $F9, $40, $FF, $FB, $80, $2F
-        .byte $0F, $89, $3F, $08, $17, $0D, $8F, $39
-        .byte $0B, $8F, $39, $0B, $14, $3A, $06, $3F
-        .byte $FA, $07, $93, $8F, $22, $20, $05, $1D
-        .byte $14, $96, $04, $3D, $2C, $41, $41, $FC
-        .byte $F8, $18, $19, $5F, $10, $2C, $1C, $93
-        .byte $40, $F9, $40, $F8, $FF, $FB, $80, $F8
-        .byte $08, $2D, $1C, $96, $9D, $31, $1C, $29
-        .byte $06, $93, $18, $F9, $40, $FF, $FB, $01
-        .byte $F8, $27, $37, $13, $3D, $41, $00, $08
-        .byte $2D, $13, $14, $00, $05, $14, $8D, $06
-        .byte $11, $05, $1C, $FA, $0F, $3A, $06, $2B
-        .byte $93, $3D, $41, $41, $F9, $40, $FF, $FB
-        .byte $80, $F8, $08, $2F, $37, $13, $3E, $3E
-        .byte $F9, $40, $FF, $FB, $80, $29, $0B, $92
-        .byte $3F, $13, $13, $09, $05, $1A, $05, $13
-        .byte $3F, $FA, $08, $17, $0D, $8F, $39, $0B
-        .byte $1C, $3F, $26, $0E, $97, $26, $29, $3E
-        .byte $FF, $FB, $80, $F8, $2F, $0F, $1D, $3F
-        .byte $0A, $0E, $22, $13, $14, $1C, $09, $08
-        .byte $5F, $3F, $0C, $37, $0F, $16, $FA, $2F
-        .byte $10, $2D, $2C, $0D, $17, $1D, $18, $05
-        .byte $93, $2E, $06, $3E, $FF, $FB, $80, $F8
-        .byte $2F, $0F, $89, $3F, $08, $17, $0D, $8F
-        .byte $39, $0B, $8F, $39, $0B, $14, $3A, $06
-        .byte $3F, $FA, $07, $93, $8F, $22, $20, $05
-        .byte $1D, $14, $96, $04, $3D, $2C, $41, $41
-        .byte $F9, $40, $FF, $FB, $02, $8D, $CE, $09
-        .byte $0E, $0E, $0E, $0E, $0E, $0E, $F9, $40
-        .byte $FF, $FB, $01, $F8, $08, $17, $0D, $8F
-        .byte $39, $0B, $25, $05, $9F, $15, $3F, $93
-        .byte $05, $08, $31, $0F, $3A, $06, $FA, $97
-        .byte $1C, $0B, $2A, $05, $08, $0B, $2C, $31
-        .byte $93, $40, $F9, $40, $FF, $FB, $80, $1F
-        .byte $0F, $8A, $93, $3E, $FA, $23, $31, $18
-        .byte $1C, $0D, $07, $89, $0A, $0D, $07, $2C
-        .byte $3E, $41, $FC, $FF, $FB, $02, $2F, $13
-        .byte $0F, $26, $3F, $17, $26, $19, $13, $13
-        .byte $09, $08, $06, $3C, $F9, $40, $FF, $FB
-        .byte $80, $04, $3D, $41, $FA, $FD, $1C, $5B
-        .byte $89, $0A, $07, $13, $3D, $41, $41, $FF
-        .byte $FB, $80, $F7, $1C, $5B, $89, $0A, $07
-        .byte $12, $06, $8F, $38, $04, $41, $FF, $FB
-        .byte $80, $F8, $12, $27, $15, $1D, $3F, $0F
-        .byte $31, $96, $08, $2C, $41, $F9, $30, $F8
-        .byte $FF, $FB, $80, $FD, $3D, $41, $00, $26
-        .byte $06, $8F, $39, $06, $9F, $31, $93, $41
-        .byte $FA, $08, $2D, $13, $14, $17, $09, $2F
-        .byte $2D, $41, $41, $F9, $40, $FF, $FB, $02
-        .byte $08, $3F, $08, $0D, $2C, $91, $3F, $FE
-        .byte $3C, $F9, $40, $FF, $FB, $02, $10, $3F
-        .byte $10, $22, $1B, $07, $3E, $3E, $F9, $40
-        .byte $FF, $FB, $80, $0D, $06, $3F, $14, $09
-        .byte $2A, $1C, $0E, $89, $04, $37, $16, $1D
-        .byte $FA, $0F, $3A, $06, $9F, $19, $18, $2A
-        .byte $31, $18, $3C, $F9, $40, $FF, $FB, $80
-        .byte $26, $26, $3F, $17, $89, $0F, $3F, $B0
-        .byte $50, $66, $3F, $17, $2A, $22, $2C, $3E
-        .byte $3E, $FA, $0A, $0E, $22, $13, $14, $65
-        .byte $19, $31, $1C, $3F, $9F, $06, $31, $5F
-        .byte $05, $1C, $2C, $41, $F9, $FF, $FF, $FB
-        .byte $80, $2A, $0B, $0F, $3A, $06, $8F, $38
-        .byte $3D, $41, $FA, $0D, $1C, $14, $3A, $06
-        .byte $0F, $96, $3F, $13, $1C, $31, $93, $91
-        .byte $05, $41, $41, $F9, $FF, $FF, $FB, $80
-        .byte $89, $31, $9D, $2D, $3F, $04, $17, $1D
-        .byte $31, $9F, $31, $93, $41, $FA, $08, $2D
-        .byte $13, $14, $89, $15, $05, $16, $2C, $92
-        .byte $41, $41, $F9, $FF, $FF, $FB, $80, $0E
-        .byte $10, $89, $3F, $2F, $0F, $2A, $1C, $13
-        .byte $05, $0F, $3A, $06, $8F, $38, $3D, $41
-        .byte $FA, $26, $06, $3F, $09, $37, $13, $26
-        .byte $97, $06, $91, $31, $8F, $38, $3D, $41
-        .byte $41, $F9, $FF, $FF, $FB, $80, $F8, $59
-        .byte $58, $1D, $00, $08, $2D, $19, $0A, $2A
-        .byte $11, $16, $26, $2A, $06, $91, $41, $F9
-        .byte $40, $FF, $FB, $02, $1F, $37, $3E, $00
-        .byte $0D, $1C, $16, $05, $97, $1C, $00, $0F
-        .byte $2D, $31, $19, $FA, $06, $14, $09, $16
-        .byte $31, $29, $06, $96, $1D, $3F, $FC, $F8
-        .byte $05, $14, $8D, $06, $11, $05, $00, $1E
-        .byte $37, $17, $06, $17, $0F, $16, $1C, $FA
-        .byte $0F, $09, $0B, $1D, $18, $05, $92, $41
-        .byte $F9, $40, $FF, $FB, $80, $0F, $3A, $11
-        .byte $31, $3F, $0D, $1C, $8F, $38, $0A, $1C
-        .byte $16, $0A, $96, $1D, $18, $05, $18, $F9
-        .byte $40, $FF, $FB, $80, $F8, $FE, $1C, $08
-        .byte $17, $0F, $22, $07, $1D, $3F, $FA, $08
-        .byte $2D, $89, $17, $37, $16, $27, $2C, $91
-        .byte $41, $F9, $40, $FF, $FB, $02, $14, $39
-        .byte $06, $8D, $0B, $0E, $31, $91, $31, $1B
-        .byte $31, $1C, $FA, $1E, $8F, $39, $15, $19
-        .byte $09, $0C, $16, $FC, $FF, $FB, $02, $F9
-        .byte $01, $F8, $96, $1D, $3F, $28, $0B, $89
-        .byte $29, $05, $F9, $40, $FF, $F8, $13, $05
-        .byte $2B, $3A, $0B, $5F, $3F, $09, $05, $1F
-        .byte $0B, $0F, $16, $27, $2E, $06, $3C, $F9
-        .byte $40, $FF, $F8, $93, $2D, $09, $3F, $5A
-        .byte $B2, $56, $5F, $04, $8C, $16, $27, $2E
-        .byte $06, $3C, $F9, $40, $FF, $F8, $55, $4E
-        .byte $56, $1C, $2B, $3A, $06, $5F, $1F, $27
-        .byte $0F, $16, $27, $2E, $06, $3C, $F9, $40
-        .byte $FF, $F8, $93, $2D, $09, $3F, $29, $23
-        .byte $89, $07, $2A, $11, $16, $27, $2E, $06
-        .byte $3C, $F9, $40, $FF, $FB, $02, $13, $10
-        .byte $09, $37, $13, $91, $3F, $FD, $41, $F9
-        .byte $40, $FF, $FB, $02, $08, $12, $09, $37
-        .byte $13, $18, $3C, $FA, $19, $8C, $93, $0F
-        .byte $13, $1C, $09, $17, $08, $26, $37, $13
-        .byte $91, $3C, $F9, $40, $FF, $FB, $80, $F8
-        .byte $0D, $05, $15, $1D, $3F, $08, $2D, $19
-        .byte $22, $09, $11, $16, $26, $2A, $06, $91
-        .byte $41, $F9, $40, $FF, $FB, $80, $F8, $1F
-        .byte $37, $3E, $3F, $25, $8F, $38, $18, $05
-        .byte $91, $41, $F9, $40, $FF, $FB, $01, $14
-        .byte $0A, $0F, $3A, $06, $3D, $41, $FA, $FD
-        .byte $1C, $27, $15, $3F, $27, $37, $16, $0B
-        .byte $2D, $2C, $91, $41, $41, $F9, $40, $FF
-        .byte $FB, $80, $F8, $0D, $0D, $1D, $3F, $08
-        .byte $2D, $89, $05, $0B, $91, $41, $F9, $40
-        .byte $FF, $FB, $01, $F8, $27, $37, $13, $3D
-        .byte $41, $FA, $FD, $13, $14, $1C, $09, $14
-        .byte $8F, $38, $3D, $41, $41, $F9, $40, $FF
-        .byte $FB, $80, $F8, $08, $3F, $08, $22, $07
-        .byte $1D, $41, $F9, $40, $FF, $FB, $02, $08
-        .byte $2D, $26, $3F, $05, $37, $0F, $3A, $19
-        .byte $13, $13, $09, $06, $91, $3C, $F9, $40
-        .byte $FF, $FB, $80, $F8, $FD, $3E, $41, $F9
-        .byte $40, $FF, $FB, $02, $0A, $0E, $22, $2A
-        .byte $1D, $3F, $18, $19, $26, $2F, $09, $37
-        .byte $16, $08, $2A, $31, $3E, $F9, $40, $FF
-        .byte $FB, $80, $F8, $FE, $3E, $41, $F9, $40
-        .byte $FF, $FB, $80, $F8, $1F, $37, $3E, $00
-        .byte $05, $05, $0F, $3A, $06, $9F, $93, $37
-        .byte $13, $91, $3E, $F9, $40, $FF
+; ===== Chinese dialogue data (was $8D1F-$92A7), generated =====
+        .include "gen/PRG6_text_cn.asm"
 
 
 ;============================================================================
@@ -4097,18 +3912,8 @@ Phase30_PrepareAnim:
 ;============================================================================
 
 FUN_PRG6__92ab:
-        asl
-        tay
-        lda $8D91,Y
-        sta z:DAT_001f
-        lda $8D92,Y
-        sta z:DAT_001f_1
-        lda #$01
-        sta a:DAT_0223
-        lda #$00
-        sta a:DAT_0228
-        sta a:DAT_0224
-        rts
+        jsr CnScriptInit               ; CN: save id + init
+        .byte $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA
 
 
 ;============================================================================
@@ -4404,17 +4209,18 @@ LAB_PRG6__93ed:
 ;============================================================================
 
 FUN_PRG6__93ee:
-        ldy #$00
-        cmp #$80
-        bcc LAB_PRG6__93fe
-        ldy #$3B
-        cmp #$C0
-        bcc LAB_PRG6__93fc
-        ldy #$3C
-LAB_PRG6__93fc:
-        and #$3F
-LAB_PRG6__93fe:
+        pha                     ; CN: code -> Y = upper tile, A = lower tile
+        and #$40                ; $40 if the glyph lives in the BG1 block ($0138)
+        sta z:GameStateTablePtr ; scratch: $40 * (code >> 6)
+        pla
+        and #$3F                ; slot
+        asl                     ; A = 2*slot
+        clc
+        adc z:GameStateTablePtr ; + $40 for BG1 codes
+        tay                     ; Y = upper tile
+        ora #$01                ; A = lower tile
         rts
+        .byte $EA               ; pad: keep FUN_PRG6__93ff at $93FF (17 bytes total)
 
 
 ;============================================================================
@@ -10504,8 +10310,8 @@ DAT_PRG6__ad8b:
         .byte $AA, $AA, $AA, $AA, $AA, $AA, $AA, $AA
         .byte $AA, $AA, $AA, $AA, $AA, $AA, $AA, $AA
         .byte $AA, $AA, $AA, $AA, $AA, $AA, $AA, $AA
-        .byte $AA, $AA, $09, $2F, $2C, $00, $00, $3B
-        .byte $00, $00, $15, $15, $0C, $2C
+        .byte $AA, $AA, $09, $2F, $00, $00, $00, $00
+        .byte $00, $00, $15, $0C, $00, $00
 DAT_PRG6__ae49:
         .byte $20
         .byte $58, $90, $C8
@@ -11079,23 +10885,40 @@ DAT_PRG6__ba45:
         .byte $3D, $3E, $30, $31, $32, $33, $34, $35
         .byte $36, $37, $38, $39, $3A, $3B, $3C, $3D
         .byte $3E, $3F, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte $FF, $FF, $FF
+; ===== CN dialogue script-init (was $FF filler) =====
+; The script id is kept at CnScriptId ($0133), NOT $0140: $0140-$0147 is the game's
+; saved round/scroll layout (LoadRoundDefaults restores it into $2F-$36), so writing
+; the id to $0140 corrupted the X scroll low byte after the next round load.
+CnScriptInit:
+        pha
+        lda CnScriptId           ; keep the previous message's script: the game leaves
+        sta CnPrevScriptId       ; its window on screen (top/bottom), it needs its own block
+        pla
+        sta CnScriptId           ; remember script id for chr setup
+        asl
+        tay
+        lda $8D91,y
+        sta $001F
+        lda $8D92,y
+        sta $0020
+        lda #$01
+        sta $0223
+        lda #$00
+        sta $0228
+        sta $0224
+        rts
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+.byte $FF, $FF, $FF, $FF, $FF, $FF
 
 

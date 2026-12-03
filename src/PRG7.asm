@@ -8217,18 +8217,70 @@ FUN_PRG7__ddeb:
         lda #$80
         sta a:DAT_043f
         rts
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $11, $11, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
+; ===== CN: in-battle SELECT menu (8x8 font), NMI hook at $DE1D (79 bytes + 1 pad) =====
+; Called from VBlankHandler in place of "jsr RestorePpuCtrlScroll" (ends with
+; jmp RestorePpuCtrlScroll), i.e. AFTER UpdatePpuFrame and before the scroll is restored
+; and SetChrBanks runs; the scroll is restored afterwards by the original code and
+; MapperConfigReg is written back ($02) by SetChrBanks, so only NT B ($03) is set here.
+; The menu text cells of name table B (rows 24/26/28, cols 15-23: 27 cells) are rewritten
+; with the 8x8 Chinese tile numbers on EVERY NMI while SplitModeSelect is 3 (the menu, also
+; during the status / member screens), and with the original kana tile numbers once it
+; leaves 3 (the same cells show the calligraphy logo in battle).
+; Rewriting every frame is deliberate: the game redraws the HUD/logo cells (the $44/$55...
+; stream in PRG6) whenever the dialogue window opens, WITHOUT going through the
+; PpuUpdateMode path, so an edge-triggered "already patched" flag left the original logo
+; tiles on screen (garbled menu) e.g. after choosing "send yell".  CnMenuPatched ($0134)
+; only tracks "cells currently patched" for the close/restore pass; CnMenuCellCtr ($0135)
+; is the cell counter.  X/Y/A are saved by VBlankHandler.
+; ($0140-$0147 must stay the game's round/scroll backup - see CnScriptInit.)
+CnMenuNmi:
+        lda     z:SplitModeSelect   ; C = SELECT menu open (3 is the highest split mode)
+        cmp     #$03
+        bcc     @close
+        lda     #$01
+        sta     CnMenuPatched
+        ldy     #$00                ; Y = index into CnMenuCn
+@write:
+        lda     #$03
+        sta     a:MapperConfigReg   ; name table B
+        lda     a:PPUSTATUS         ; reset the PPU address latch
+        ldx     #$00                ; row
+@row:
+        lda     #$2B                ; full address per row (the latch toggles on every write)
+        sta     a:PPUADDR
+        lda     CnMenuRowLo,x
+        sta     a:PPUADDR
+        lda     #$09
+        sta     CnMenuCellCtr
+@cell:
+        lda     CnMenuCn,y
+        sta     a:PPUDATA
+        iny
+        dec     CnMenuCellCtr
+        bne     @cell
+        inx
+        cpx     #$03
+        bne     @row
+@out:
+        jmp     RestorePpuCtrlScroll
+@close:
+        lda     CnMenuPatched
+        beq     @out                ; never patched
+        dec     CnMenuPatched       ; 1 -> 0
+        ldy     #$1B                ; Y = CnMenuOrg - CnMenuCn (27)
+        jmp     @write
+        .res 11, $00                ; pad $DE65-$DE6F (hook body 72 B) so $DE70-$DE71 keep the original bytes
+        .byte $11, $11              ; $DE70-$DE71 (original data)
+; ===== CN: note a full PPU update (10 bytes at $DE72, called from UpdatePpuFrame) =====
+; PpuUpdateMode<>0 paths redraw whole screens (HUD + menu kana cells).  Clearing CnMenuPatched makes
+; CnMenuNmi re-patch the cells in the same NMI (after UpdatePpuFrame) while the menu is open.
+CnPpuUpdateNote:
+        pha
+        lda     #$00
+        sta     CnMenuPatched
+        pla
+        jmp     SetChrBanks
+        .res 1, $00                 ; pad to $DE7D
         .byte $00, $00, $00, $00, $00, $00, $00, $11
         .byte $11, $11, $11, $11, $11, $11, $11, $11
         .byte $11, $11, $11, $11, $11, $11, $11, $11
@@ -8236,49 +8288,102 @@ FUN_PRG7__ddeb:
         .byte $00, $00, $00, $00, $00, $00, $00, $00
         .byte $00, $00, $00, $00, $00, $00, $00, $11
         .byte $11, $11, $11, $11, $11, $11, $11, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
+; ===== CN: SELECT menu cell tables (generated, 57 bytes at $DEB5) =====
+        .include "gen/PRG7_menu_cn.asm"
+        .res 7, $00
         .byte $00, $44, $44, $11, $11, $22, $00, $22
         .byte $00, $00, $00, $00, $00, $00, $00, $00
         .byte $00, $00, $00, $11, $11, $11, $11, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
+; ===== CN: SetChrBanks hook (60 bytes at $DF0D) =====
+; SetChrBanks (every NMI, and from the main loop via $C212) replaced its BG0/BG1 copies with
+; jsr CnShadowBanks01: when the shadow bank set is the kana font ($0E/$0D = rows 1/3/11 of
+; $A881, i.e. full-screen text layouts: battle windows 1/2, menus), BG0/BG1 become the
+; script's font blocks (table indexed by CnScriptId $0133) so that text renders Chinese.
+; EXCEPTION: split mode 2 with the dialogue window in the LOWER half (cursor high byte
+; $0227=$22, layouts 0/3 base $222B).  There the window text is drawn with the split
+; banks ($0137/$0138 = script blocks) and the upper half still shows the original kana
+; UI - the member-change popup "かわる / つづける" at NT rows 8/10 is fixed kana tiles
+; ($09/$2F/$2C/$3B/$15/$0C).  Remapping the shadow there made that popup render as
+; Chinese glyph fragments.  Layouts 1/2 ($204B/$20A7) draw the window in the upper
+; half and still need the Chinese blocks.
+CnShadowBanks01:
+        txa
+        pha
+        tya
+        pha
+        lda a:ChrBankShadow1
+        ldx a:ChrBankShadow0
+        cpx #$0E
+        bne @write
+        cmp #$0D
+        bne @write
+        ; Only the kana layout can reach here; now decide whether the upper half
+        ; must show Chinese text (layouts 1/2) or keep the kana UI (layout 0/3).
+        lda z:SplitModeSelect
+        cmp #$02
+        bne @map
+        lda a:DAT_0227
+        cmp #$22
+        beq @popup
+@map:
+        ldy CnScriptId
+        lda CnFontBankTableBG1,y
+        ldx CnFontBankTable,y
+@write:
+        stx a:MapperChrBank0
+        sta a:MapperChrBank1
+        pla
+        tay
+        pla
+        tax
+        rts
+@popup:
+        lda #$0D                    ; BG1: original kana block (upper half only has the popup)
+        ldx #CnPopupBank            ; BG0: kana copy + 8x8 换/人/继/续
+        jmp @write                  ; $DF0D-$DF46 (58 B)
+        .res 6, $00               ; pad to $DF4C, then the original filler lines resume
         .byte $00, $00, $00, $00, $00, $00, $00, $11
         .byte $11, $11, $11, $11, $11, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00, $00, $00, $00, $00, $00
-        .byte $00, $00, $00
-
+; ===== CN: per-script font block tables (generated, 108 bytes at $DF5D) + CnChrSetup =====
+; Included at $DF5D (original: $00 filler, up to $DFFF).  The script id in CnScriptId ($0133) is
+; set by CnScriptInit (PRG6 $BF75) when a dialogue starts.
+;  CnChrSetup      (IRQ, dialogue split handler $E5A8): BG0/BG1 of the split region
+;                  ($0137/$0138) = the script's font blocks, or the 8x8 menu block while
+;                  SplitModeSelect = 3 (in-battle SELECT menu).
+;  CnShadowBanks01 ($DF0D, SetChrBanks every NMI): shadow $0E/$0D -> script font blocks.
+;  CnMenuNmi       ($DE1D, VBlankHandler after UpdatePpuFrame): rewrites/restores the NT B menu
+;                  cells; CnPpuUpdateNote ($DE72) re-arms it when a full PPU update runs.
+        .include "gen/PRG7_fontbank_cn.asm"
+CnChrSetup:
+        lda     z:SplitModeSelect   ; in-battle SELECT menu (split mode 3)?
+        cmp     #$03
+        bne     @script
+        lda     #CnMenuBank         ; 8x8 menu font block on BG0 and BG1
+        sta     $0137
+        sta     $0138
+        rts
+@script:
+        ldy CnScriptId
+        lda z:SplitModeSelect
+        cmp #$02
+        bne @set
+        ; Split 2: the current window is either in the upper half (layouts 1/2, base
+        ; $204B/$20A7) or in the lower half (layouts 0/3, base $222B).  The OTHER half
+        ; still shows the previous message, which was drawn with the previous script's
+        ; blocks.  Map those here so the leftover text does not turn into garbage.
+        lda a:DAT_022a
+        and #$03
+        beq @set
+        cmp #$03
+        beq @set
+        ldy CnPrevScriptId
+@set:
+        lda CnFontBankTable,y
+        sta $0137
+        lda CnFontBankTableBG1,y
+        sta $0138
+        rts
+        .res 4, $00               ; CnChrSetup is 51 bytes: $DFC9 + 51 = $DFFC, pad to $E000
 
 ;============================================================================
 ; Reset
@@ -8848,7 +8953,7 @@ VBlankHandler:
         inc z:NmiReentryLock
         jsr StartSpriteDma
         jsr UpdatePpuFrame
-        jsr RestorePpuCtrlScroll
+        jsr CnMenuNmi                ; CN: menu cell hook, ends with jmp RestorePpuCtrlScroll
         jsr ApplyPrgAndChrBanks
         jsr PollControllers
         jsr NmiGameTick
@@ -9830,10 +9935,12 @@ SplitModePtrTable:
 SplitModePtrTable_1:
         .byte $E5
         .word JmpTbl_IrqSplitHandler
-        .word $E5F2
-        .word $E5A3
-        .byte $A9, $0A, $8D, $39, $01, $A9, $0E, $8D
-        .byte $37, $01, $A9, $0D, $8D, $38, $01, $60
+        .word $E5F2                     ; split2: dialogue -> $E5F2: jsr $E5A8 + portrait bank
+        .word $E5A3                     ; split3: $E5A3 -> $0139=$0A, falls into $E5A8
+        .byte $A9, $0A, $8D, $39, $01   ; $E5A3: lda #$0A / sta $0139
+        jsr CnChrSetup                  ; $E5A8: CN font blocks (was lda #$0E/sta $0137/lda #$0D/sta $0138)
+        .byte $EA, $EA, $EA, $EA, $EA, $EA, $EA
+        .byte $60                       ; $E5B2: rts
         .byte $A9, $0B, $8D, $37, $01, $20, $DA, $E5
         .byte $A0, $0C, $A9, $3A, $24, $C8, $10, $10
         .byte $88, $A6, $C9, $BD, $A8, $C0, $E0, $04
@@ -10721,10 +10828,8 @@ ApplyPrgAndChrBanks:
 SetChrBanks:
         lda #$02
         sta a:MapperConfigReg
-        lda a:ChrBankShadow0
-        sta a:MapperChrBank0
-        lda a:ChrBankShadow1
-        sta a:MapperChrBank1
+        jsr CnShadowBanks01            ; CN: was lda ChrBankShadow0/bank0 + ChrBankShadow1/bank1
+        .byte $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA
         lda a:ChrBankShadow2
         sta a:MapperChrBank2
         lda a:ChrBankShadow3
@@ -11038,7 +11143,7 @@ LAB_PRG7__e9ea:
         sta z:PpuUpdateMode
         rts
 LAB_PRG7__e9f4:
-        jsr SetChrBanks
+        jsr CnPpuUpdateNote         ; CN: clears CnMenuPatched ($0134), then SetChrBanks
         lda z:PpuUpdateMode
         cmp #$01
         beq LAB_PRG7__ea1f

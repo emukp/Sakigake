@@ -14,7 +14,7 @@ ETAGS  := etags
 OUTDIR := out
 SRCDIR := src
 TARGET := $(OUTDIR)/saki.nes
-MESEN  := /Applications/Mesen.app/Contents/MacOS/Mesen
+MESEN  := Mesen
 
 .PHONY: all rom clean tags run
 .DEFAULT_GOAL := all
